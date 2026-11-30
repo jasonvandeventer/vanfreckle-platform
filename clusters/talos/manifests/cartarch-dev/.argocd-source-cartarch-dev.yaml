@@ -1,3 +1,3 @@
 kustomize:
   images:
-  - ghcr.io/jasonvandeventer/cartarch=ghcr.io/jasonvandeventer/cartarch:main@sha256:8250c62646c5d8bd40f9464e8b0c51b6e469f060ffffc115149d3ad08799daa8
+  - ghcr.io/jasonvandeventer/cartarch=ghcr.io/jasonvandeventer/cartarch:main@sha256:b148c8d407528ab275aea0f5d6d8f91053ee15759b0dfb8f94b2d497dbfd116e
