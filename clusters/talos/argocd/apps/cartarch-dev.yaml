@@ -25,7 +25,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/jasonvandeventer/vanfreckle-platform.git
-    targetRevision: main
+    targetRevision: cartarch-dev-images
     path: clusters/talos/manifests/cartarch-dev
   destination:
     server: https://kubernetes.default.svc
