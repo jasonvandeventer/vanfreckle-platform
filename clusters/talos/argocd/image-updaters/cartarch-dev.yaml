@@ -18,7 +18,7 @@ spec:
   writeBackConfig:
     method: "git:secret:argocd/image-updater-git-creds"
     gitConfig:
-      branch: "main"
+      branch: "cartarch-dev-images"
 
   applicationRefs:
     - namePattern: "cartarch-dev"
