@@ -9,7 +9,7 @@ resources:
 images:
 - name: cartarch-application
   newName: ghcr.io/jasonvandeventer/cartarch
-  digest: sha256:9ccf41bfa34dca2055fbec676a182b3899b3e8095ac1ea99c3720df7482d973c
+  digest: sha256:c62d0d4407d5e6cacbf6bb4c6d076a5b20ff385e492bd8f822c1ae80d0dd7571
 - name: cartarch-migrator
   newName: ghcr.io/jasonvandeventer/cartarch
   digest: sha256:9ccf41bfa34dca2055fbec676a182b3899b3e8095ac1ea99c3720df7482d973c
