@@ -1,3 +1,0 @@
-kustomize:
-  images:
-  - ghcr.io/jasonvandeventer/cartarch=ghcr.io/jasonvandeventer/cartarch:v4.20.14

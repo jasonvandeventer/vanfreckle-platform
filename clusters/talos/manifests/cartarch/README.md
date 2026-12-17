@@ -5,7 +5,11 @@ Postgres co-located; blue/k3s decommissioned after the v4.0.0 cutover). This REA
 the parity record vs the old blue Deployment.
 
 **Synced** by `clusters/talos/argocd/apps/cartarch.yaml` (automated prune+selfHeal, SSA)
-and promoted by argocd-image-updater (semver) via `.argocd-source-cartarch.yaml`.
+with three reviewed digest pins in `kustomization.yaml`: `cartarch-application`,
+`cartarch-migrator`, and `cartarch-scheduled`. Image Updater discovers only 5.x
+candidates on `cartarch-image-candidates`; no Application tracks that branch.
+Never merge its writeback file into main. Verify an artifact and change each
+intended role pin through a reviewed PR instead.
 
 ## Namespace
 The app runs **in `cnpg-system`**, co-located with the `cartarch-prod` CNPG cluster.
@@ -22,8 +26,8 @@ service both same-namespace, so there is **no cross-namespace secret mirror**.
 - `cronjob.yaml` — `cartarch-price-ingest`, daily 12:00 UTC (07:00 UTC-5)
 - `cartarch-secrets.sealedsecret.yaml` — SESSION_SECRET_KEY + RESEND_API_KEY, sealed for
   `cnpg-system` (in-git; the earlier out-of-band apply is retired)
-- `kustomization.yaml` — bundles the above; `newTag` kept maintained-correct as a
-  fallback, the image-updater override is authoritative
+- `kustomization.yaml` — bundles the above with independent immutable role pins;
+  no shared image override or fallback tag is authoritative
 
 ## Deltas from blue (all intentional)
 | Blue | Green | Why |
