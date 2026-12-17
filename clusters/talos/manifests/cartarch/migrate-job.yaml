@@ -19,22 +19,35 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - name: migrate
-          image: ghcr.io/jasonvandeventer/cartarch
-          securityContext:
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop: ["ALL"]
-          command: ["/bin/sh", "-ec"]
-          args:
-            - |
-              export DATABASE_URL="$(python -c 'import os,urllib.parse as u; print("postgresql+psycopg://%s:%s@cartarch-prod-rw.cnpg-system.svc.cluster.local:5432/cartarch" % (u.quote(os.environ["PGUSER"],safe=""), u.quote(os.environ["PGPASSWORD"],safe="")))')"
-              alembic upgrade head
-              alembic current
-          env:
-            - name: PGUSER
-              valueFrom: { secretKeyRef: { name: cartarch-prod-app, key: username } }
-            - name: PGPASSWORD
-              valueFrom: { secretKeyRef: { name: cartarch-prod-app, key: password } }
-            - name: DATA_DIR
-              value: /tmp
+      - name: migrate
+        image: cartarch-migrator
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        command:
+        - /bin/sh
+        - -ec
+        args:
+        - 'export DATABASE_URL="$(python -c ''import os,urllib.parse as u; print("postgresql+psycopg://%s:%s@cartarch-prod-rw.cnpg-system.svc.cluster.local:5432/cartarch"
+          % (u.quote(os.environ["PGUSER"],safe=""), u.quote(os.environ["PGPASSWORD"],safe="")))'')"
+
+          alembic upgrade head
+
+          alembic current
+
+          '
+        env:
+        - name: PGUSER
+          valueFrom:
+            secretKeyRef:
+              name: cartarch-prod-app
+              key: username
+        - name: PGPASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: cartarch-prod-app
+              key: password
+        - name: DATA_DIR
+          value: /tmp
