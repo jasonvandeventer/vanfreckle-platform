@@ -53,4 +53,4 @@ spec:
                   key: password
             - name: DATA_DIR
               value: /tmp
-  suspend: true
+  suspend: false
