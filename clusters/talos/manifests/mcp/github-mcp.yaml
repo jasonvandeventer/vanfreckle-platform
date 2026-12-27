@@ -15,7 +15,8 @@ metadata:
   name: github-mcp
   namespace: mcp
 spec:
-  replicas: 1
+  # Retired by owner; preserve configuration without running the integration.
+  replicas: 0
   selector:
     matchLabels:
       app: github-mcp
