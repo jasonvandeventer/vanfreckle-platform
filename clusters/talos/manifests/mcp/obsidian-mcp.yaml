@@ -47,7 +47,8 @@ metadata:
   name: obsidian-mcp
   namespace: mcp
 spec:
-  replicas: 1
+  # Obsidian MCP is retired. Preserve the existing vault PV and PVC.
+  replicas: 0
   selector:
     matchLabels:
       app: obsidian-mcp
