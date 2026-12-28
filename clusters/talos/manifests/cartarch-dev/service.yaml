@@ -12,8 +12,6 @@ metadata:
 # cloudflared tunnel and should not open a node port.
 spec:
   type: ClusterIP
-  selector:
-    app: cartarch-dev
   ports:
     - name: http
       port: 80
