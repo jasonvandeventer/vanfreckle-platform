@@ -9,7 +9,7 @@ metadata:
   name: cartarch-dev-migrate
   namespace: cartarch-dev
   annotations:
-    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook: Skip
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
 spec:
   backoffLimit: 1
