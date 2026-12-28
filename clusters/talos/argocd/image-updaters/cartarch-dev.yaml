@@ -21,7 +21,7 @@ spec:
       branch: "cartarch-dev-images"
 
   applicationRefs:
-    - namePattern: "cartarch-dev"
+    - namePattern: "phase6b-disabled-cartarch-dev"
       images:
         - alias: "cartarchdev"
           # Tag `main` in the ref + digest strategy = track that mutable tag's digest.
