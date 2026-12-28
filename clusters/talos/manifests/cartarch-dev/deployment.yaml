@@ -27,7 +27,7 @@ metadata:
   labels:
     app: cartarch-dev
 spec:
-  replicas: 0
+  replicas: 1
   strategy:
     type: Recreate
   selector:
@@ -49,8 +49,8 @@ spec:
           command: ["/bin/sh", "-ec"]
           args:
             - |
-              export DATABASE_URL="$(python -c 'import os,urllib.parse as u; print("postgresql+psycopg://%s:%s@cartarch-dev-rw.cartarch-dev.svc.cluster.local:5432/cartarch" % (u.quote(os.environ["PGUSER"],safe=""), u.quote(os.environ["PGPASSWORD"],safe="")))')"
-              echo "cartarch-dev -> cartarch-dev-rw.cartarch-dev.svc:5432/cartarch as $PGUSER"
+              export DATABASE_URL="$(python -c 'import os,urllib.parse as u; print("postgresql+psycopg://%s:%s@cartarch-dev-rw.cartarch-dev.svc.cluster.local:5432/cartarch_native_rollback_p6b_20261228" % (u.quote(os.environ["PGUSER"],safe=""), u.quote(os.environ["PGPASSWORD"],safe="")))')"
+              echo "cartarch-dev -> cartarch-dev-rw.cartarch-dev.svc:5432/cartarch_native_rollback_p6b_20261228 as $PGUSER"
               exec uvicorn app.main:app --host 0.0.0.0 --port 8000
           env:
             # --- DB credentials: from the same-namespace CNPG managed-role secret ---

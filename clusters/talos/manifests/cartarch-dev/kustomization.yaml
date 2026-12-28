@@ -13,7 +13,6 @@ resources:
   - service.yaml
   - migrate-job.yaml
   - ingress.yaml
-  - native-endpointslice.yaml
 
 images:
   - name: ghcr.io/jasonvandeventer/cartarch
