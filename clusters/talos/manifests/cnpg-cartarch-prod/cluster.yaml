@@ -42,6 +42,11 @@ spec:
       cpu: "1"
 
   postgresql:
+    pg_hba:
+      - hostssl replication cartarch_native_repl 127.0.0.1/32 scram-sha-256
+      - hostssl replication cartarch_native_repl ::1/128 scram-sha-256
+      - host replication cartarch_native_repl all reject
+      - host all cartarch_native_repl all reject
     parameters:
       shared_buffers: 128MB
       max_connections: "100"

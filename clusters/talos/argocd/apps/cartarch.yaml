@@ -26,14 +26,15 @@ spec:
   project: default
   source:
     repoURL: https://github.com/jasonvandeventer/vanfreckle-platform.git
-    targetRevision: main
+    targetRevision: 30b6fd4c22d4872e2a8d3afb4c62082b76760ef9
     path: clusters/talos/manifests/cartarch
   destination:
     server: https://kubernetes.default.svc
     namespace: cnpg-system
   syncPolicy:
     automated:
-      prune: true
-      selfHeal: true
+      enabled: false
+      prune: false
+      selfHeal: false
     syncOptions:
       - ServerSideApply=true
