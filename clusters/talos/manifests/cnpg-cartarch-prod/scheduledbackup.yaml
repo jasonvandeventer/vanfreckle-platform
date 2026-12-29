@@ -6,6 +6,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "5"
 spec:
+  suspend: true # Native nightly backup and WAL archival now protect the writer.
   schedule: "0 0 3 * * *"
   backupOwnerReference: self
   cluster:
