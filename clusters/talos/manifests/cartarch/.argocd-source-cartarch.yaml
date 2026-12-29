@@ -1,0 +1,3 @@
+kustomize:
+  images:
+  - cartarch-application=ghcr.io/jasonvandeventer/cartarch:v5.0.1
