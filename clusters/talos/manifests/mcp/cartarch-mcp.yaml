@@ -21,7 +21,7 @@ metadata:
   name: cartarch-mcp
   namespace: mcp
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app: cartarch-mcp
