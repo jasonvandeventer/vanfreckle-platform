@@ -22,7 +22,7 @@ metadata:
   name: discord-intake
   namespace: intake
 spec:
-  replicas: 1
+  replicas: 0 # Retired. Preserve the database claim and namespace.
   strategy:
     type: Recreate # single SQLite writer on an RWO volume — no rolling overlap
   selector:
