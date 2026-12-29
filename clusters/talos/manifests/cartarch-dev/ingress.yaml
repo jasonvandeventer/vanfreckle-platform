@@ -13,7 +13,7 @@ spec:
   ingressClassName: tailscale
   tls:
     - hosts:
-        - cartarch-dev
+        - cartarch-dev-return
   rules:
     - http:
         paths:
